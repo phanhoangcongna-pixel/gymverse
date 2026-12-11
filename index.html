@@ -35,9 +35,7 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:v
 .media-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px}
 .video-link{color:#57caff;font-weight:800;text-decoration:none}.video-link:hover{text-decoration:underline}
 .media-caption{font-size:11px;color:var(--muted)}
-.muscle-panel{min-height:180px;border:1px solid #283449;border-radius:16px;background:#0c1320;padding:25px;display:flex;gap:18px;align-items:center}
-.muscle-figure{width:90px;height:90px;display:grid;place-items:center;border-radius:50%;background:#102d45;color:#55caff;font-size:46px}
-.muscle-panel p{color:var(--muted);margin:5px 0}
+.muscle-panel{border:1px solid #283449;border-radius:16px;background:#0c1320;padding:14px;display:flex;flex-direction:column;gap:14px}.muscle-atlas{width:100%;border-radius:12px;overflow:hidden;background:#000}.muscle-atlas img{width:100%;height:auto;display:block;object-fit:contain}.muscle-info{width:100%}.muscle-panel p{color:var(--muted);margin:6px 0 12px}.muscle-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;margin:10px 0}.legend-primary{color:#39b9ff}.legend-secondary{color:#9aa8bd}.muscle-targets{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muscle-targets section{background:#111c2c;border:1px solid #26364d;border-radius:12px;padding:12px}.muscle-targets small{display:block;color:#9aa8bd;font-size:10px;font-weight:800;letter-spacing:.7px;margin-bottom:8px}.muscle-chip{display:inline-block;background:#102d45;color:#63cfff;border:1px solid #23638a;border-radius:999px;padding:6px 9px;margin:3px;font-size:12px}.muscle-chip.secondary{background:#1b2636;color:#c0cada;border-color:#3a4659}@media(min-width:700px){.muscle-panel{flex-direction:row;align-items:flex-start}.muscle-atlas{width:52%;flex-shrink:0}.muscle-info{flex:1}}
 .workout-table-wrap{margin-top:16px;border:1px solid #283449;border-radius:16px;padding:15px;background:#111827}
 .table-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.table-title span{font-size:10px;color:var(--muted);letter-spacing:1px}
 .set-header,.set-row{display:grid;grid-template-columns:.55fr 1.3fr 1.3fr .8fr .65fr;gap:8px;align-items:center}
@@ -65,7 +63,7 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:v
 <div class="modalhead"><div><div class="tag" id="modalGroup"></div><h2 id="modalTitle"></h2><div class="vn" id="modalVN"></div></div></div><p id="modalDesc"></p><div class="meta" id="modalMeta"></div>
 <div class="media-tabs"><button class="media-tab active" id="tabDemo">▷ Minh họa</button><button class="media-tab" id="tabMuscles">♙ Cơ bắp</button></div>
 <div id="demoPanel" class="demo-panel"><div class="figure-stage" id="exerciseArt"></div><div class="media-actions"><a id="videoLink" class="video-link" target="_blank" rel="noopener">▶ Xem video hướng dẫn</a><span class="media-caption">Minh họa động tác · Exercise visual</span></div></div>
-<div id="musclePanel" class="muscle-panel" hidden><div class="muscle-figure">◎</div><div><b id="muscleName"></b><p id="muscleDescription"></p></div></div>
+<div id="musclePanel" class="muscle-panel" hidden><div class="muscle-atlas"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MgZzflsqWxrW5g4b9t9eRpoYnN/dd78c58e-2ee1-4e90-b074-156b2d6584e0.png" alt="Bản đồ giải phẫu cơ bắp nhìn trước và sau"></div><div class="muscle-info"><b id="muscleName"></b><p id="muscleDescription"></p><div class="muscle-legend"><span class="legend-primary">● Cơ chính</span><span class="legend-secondary">● Cơ phụ</span></div><div class="muscle-targets"><section><small>CƠ CHÍNH · PRIMARY</small><div id="primaryMuscles"></div></section><section><small>CƠ PHỤ · SECONDARY</small><div id="secondaryMuscles"></div></section></div></div></div>
 <div class="workout-table-wrap"><div class="table-title"><b>Ghi lại hiệp tập</b><span>SET · KG · REPS · RIR · ✓</span></div><div class="set-header"><span>SET</span><span>KG</span><span>REPS</span><span>RIR</span><span>✓</span></div><div id="setRows"></div><button class="add-set" id="addSet">＋ Thêm set</button></div>
 <details class="instructions"><summary>Hướng dẫn chi tiết & lưu ý kỹ thuật</summary><h3>HOW TO / CÁCH THỰC HIỆN</h3><ol id="steps"></ol><h3>FORM & SAFETY / KỸ THUẬT VÀ AN TOÀN</h3><div class="note" id="safety"></div></details>
 <div class="work-actions"><button class="btn" id="addExercise">＋ Thêm bài tập</button><button class="next-exercise" id="nextExercise">Bài tiếp theo&nbsp; ›</button></div>
@@ -223,7 +221,25 @@ function openDetail(i){
  $("modalMeta").innerHTML="";[equipmentNames[x[3]]||x[3],levelNames[x[4]]||x[4],x[5]].forEach(v=>{const s=document.createElement("span");s.textContent=v;$("modalMeta").append(s)});
  $("steps").innerHTML="";x.slice(7,10).forEach(t=>{const li=document.createElement("li");li.textContent=t;$("steps").append(li)});$("safety").textContent=x[10];
  const exerciseImage={"Decline Bench Press":"https://d2ol7oe51mr4n9.cloudfront.net/user_3MgZzflsqWxrW5g4b9t9eRpoYnN/bd4a3ab9-9fff-4f2a-b0c9-ada693d91db4.png","Ab Wheel Rollout":"https://d2ol7oe51mr4n9.cloudfront.net/user_3MgZzflsqWxrW5g4b9t9eRpoYnN/085080eb-4c9d-4d57-9145-6b9e5905fe5c.png","Barbell Bench Press":"https://d2ol7oe51mr4n9.cloudfront.net/user_3MgZzflsqWxrW5g4b9t9eRpoYnN/38fbcf96-0b81-4fd3-934f-8af3f1798cfa.png","Incline Barbell Bench Press":"https://d2ol7oe51mr4n9.cloudfront.net/user_3MgZzflsqWxrW5g4b9t9eRpoYnN/35cde867-4762-46a9-9002-0c0a0d02b7c8.png","Dumbbell Bench Press":"https://d2ol7oe51mr4n9.cloudfront.net/user_3MgZzflsqWxrW5g4b9t9eRpoYnN/b45c3a4f-d25c-48a2-bab5-d5b2320ba9be.png","Incline Dumbbell Press":"https://d2ol7oe51mr4n9.cloudfront.net/user_3MgZzflsqWxrW5g4b9t9eRpoYnN/5e08969d-7a0f-4d73-9e64-222ab6504240.png","Chest Press Machine":"https://d2ol7oe51mr4n9.cloudfront.net/user_3MgZzflsqWxrW5g4b9t9eRpoYnN/7ef1ddd0-5ce5-4e06-b86c-c8237e267028.png"}[x[0]]; $("exerciseArt").innerHTML=exerciseImage?`<img src="${exerciseImage}" alt="${x[0]} 3D exercise illustration">`:artSvg(x[2]);$("videoLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent(x[0]+" exercise tutorial proper form");
- $("muscleName").textContent=(vi[x[2]]||x[2])+" · "+x[2];$("muscleDescription").textContent="Nhóm cơ mục tiêu của bài tập. Giữ chuyển động có kiểm soát và ưu tiên đúng kỹ thuật.";
+ const muscleMap={
+ "Chest":{p:["Cơ ngực lớn · Pectoralis major"],s:["Cơ tam đầu · Triceps","Vai trước · Anterior deltoid"]},
+ "Back":{p:["Cơ lưng rộng · Latissimus dorsi","Cơ thang · Trapezius"],s:["Tay trước · Biceps","Vai sau · Rear deltoid"]},
+ "Shoulders":{p:["Cơ delta · Deltoids"],s:["Cơ thang · Trapezius","Tay sau · Triceps"]},
+ "Biceps":{p:["Cơ nhị đầu cánh tay · Biceps brachii"],s:["Cơ cánh tay · Brachialis","Cơ cánh tay quay · Brachioradialis"]},
+ "Triceps":{p:["Cơ tam đầu cánh tay · Triceps brachii"],s:["Vai trước · Anterior deltoid","Cơ ngực lớn · Pectoralis major"]},
+ "Forearms":{p:["Nhóm cơ gấp cổ tay · Wrist flexors","Nhóm cơ duỗi cổ tay · Wrist extensors"],s:["Cơ cánh tay quay · Brachioradialis"]},
+ "Quadriceps":{p:["Cơ tứ đầu đùi · Quadriceps"],s:["Cơ mông lớn · Gluteus maximus","Cơ khép đùi · Adductors"]},
+ "Hamstrings":{p:["Nhóm cơ gân kheo · Hamstrings"],s:["Cơ mông lớn · Gluteus maximus","Cơ bụng chân · Gastrocnemius"]},
+ "Glutes":{p:["Cơ mông lớn · Gluteus maximus","Cơ mông nhỡ · Gluteus medius"],s:["Nhóm cơ gân kheo · Hamstrings","Cơ tứ đầu đùi · Quadriceps"]},
+ "Calves":{p:["Cơ bụng chân · Gastrocnemius","Cơ dép · Soleus"],s:["Cơ chày trước · Tibialis anterior"]},
+ "Abs":{p:["Cơ thẳng bụng · Rectus abdominis","Cơ ngang bụng · Transverse abdominis"],s:["Cơ chéo bụng · Obliques","Cơ gấp hông · Hip flexors"]},
+ "Cardio":{p:["Tim mạch · Cardiovascular system"],s:["Cơ tứ đầu đùi · Quadriceps","Cơ mông · Glutes","Cơ bụng chân · Calves"]}
+ };
+ const targets=muscleMap[x[2]]||{p:[(vi[x[2]]||x[2])],s:["Cơ ổn định thân người · Stabilizers"]};
+ $("muscleName").textContent=(vi[x[2]]||x[2])+" · "+x[2];
+ $("muscleDescription").textContent="Bản đồ cơ thể giải phẫu nhìn từ trước và sau. Danh sách dưới đây phân loại nhóm cơ chính và nhóm cơ phụ thường tham gia vào bài tập.";
+ $("primaryMuscles").innerHTML=targets.p.map(v=>'<span class="muscle-chip">'+v+'</span>').join("");
+ $("secondaryMuscles").innerHTML=targets.s.map(v=>'<span class="muscle-chip secondary">'+v+'</span>').join("");
  $("demoPanel").hidden=false;$("musclePanel").hidden=true;$("tabDemo").classList.add("active");$("tabMuscles").classList.remove("active");
  $("workProgress").textContent=(i+1)+" / "+data.length+" bài";renderSets(i);$("overlay").classList.add("show");$("close").focus();
 }
