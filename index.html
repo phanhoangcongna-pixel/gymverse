@@ -19,6 +19,37 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-stat{max-width:500px}}
 @media(max-width:540px){.shell{padding:15px 13px 55px}.grid{grid-template-columns:1fr}.hero{padding-top:18px}.hero h1{letter-spacing:-2px}.local{font-size:10px}.searchrow{grid-template-columns:1fr}.toolbar{position:relative}.card{min-height:unset}}
+
+/* Workout experience inspired by the supplied reference */
+.workout-modal{width:min(760px,100%);padding:22px;background:linear-gradient(160deg,#171d2b,#101522);border-color:#293449}
+.work-head{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;margin-bottom:24px}
+.work-timer{background:#10233a;border:1px solid #24638a;border-radius:22px;padding:7px 13px;color:#50c9ff;font-weight:800;font-variant-numeric:tabular-nums}
+.pulse{display:inline-block;width:7px;height:7px;background:#45c8ff;border-radius:50%;margin-right:7px;box-shadow:0 0 12px #45c8ff}
+.work-title b,.work-title small{display:block}.work-title small{color:var(--muted);font-size:12px}
+.finish{border:0;border-radius:12px;padding:11px 16px;background:#20c875;color:#062316;font-weight:900}
+.workout-modal .modalhead{margin-bottom:5px}.workout-modal h2{font-size:25px}.workout-modal .vn{color:#56c8ff}
+.media-tabs{display:grid;grid-template-columns:1fr 1fr;background:#0d1421;border:1px solid #283449;border-radius:13px;padding:4px;margin:18px 0 14px}
+.media-tab{border:0;background:transparent;color:#9aa8bd;padding:10px;border-radius:9px;font-weight:800}.media-tab.active{background:#17263a;color:#f4f7fc;box-shadow:0 2px 12px #0005}
+.figure-stage{height:300px;border:1px solid #283449;border-radius:18px;background:radial-gradient(ellipse at 50% 70%,#1d2c40,#05080e 70%);display:grid;place-items:center;overflow:hidden}
+.figure-stage svg{height:94%;width:100%;max-width:520px}
+.media-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px}
+.video-link{color:#57caff;font-weight:800;text-decoration:none}.video-link:hover{text-decoration:underline}
+.media-caption{font-size:11px;color:var(--muted)}
+.muscle-panel{min-height:180px;border:1px solid #283449;border-radius:16px;background:#0c1320;padding:25px;display:flex;gap:18px;align-items:center}
+.muscle-figure{width:90px;height:90px;display:grid;place-items:center;border-radius:50%;background:#102d45;color:#55caff;font-size:46px}
+.muscle-panel p{color:var(--muted);margin:5px 0}
+.workout-table-wrap{margin-top:16px;border:1px solid #283449;border-radius:16px;padding:15px;background:#111827}
+.table-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.table-title span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.set-header,.set-row{display:grid;grid-template-columns:.55fr 1.3fr 1.3fr .8fr .65fr;gap:8px;align-items:center}
+.set-header{font-size:10px;color:#9aa8bd;padding:0 4px 8px;font-weight:800}
+.set-row{margin-bottom:8px}.set-row input{width:100%;text-align:center;padding:11px 4px;background:#1a2334;border-color:#26364e;border-radius:11px;font-weight:800}
+.set-number{border:1px solid #26364e;border-radius:11px;padding:12px 4px;text-align:center;color:#a9b7cb}
+.set-done{height:43px;border:1px solid #26364e;border-radius:11px;background:#1a2334;color:#64758c;font-size:18px}.set-done.done{background:#123d34;color:#43e39a;border-color:#1b7659}
+.add-set{margin-top:5px;border:0;background:transparent;color:#55caff;font-weight:800;padding:7px 2px}
+.instructions{margin-top:18px;color:var(--muted)}.instructions summary{cursor:pointer;color:#dce5f2;font-weight:800}
+.work-actions{display:grid;grid-template-columns:.8fr 1.2fr;gap:12px;margin-top:18px}
+.next-exercise{border:0;border-radius:13px;background:#28baf2;color:#041a27;font-size:16px;font-weight:900;padding:14px}
+@media(max-width:560px){.overlay{padding:0;align-items:stretch}.workout-modal{max-height:100vh;border-radius:0;border:0;padding:18px 14px 28px}.work-head{grid-template-columns:auto 1fr auto;gap:8px}.work-head .finish{grid-column:1/-1;width:100%}.work-head .close{grid-column:3;grid-row:1}.figure-stage{height:250px}.work-actions{grid-template-columns:1fr 1.3fr}.set-header,.set-row{gap:5px}.set-row input{font-size:13px;padding:10px 2px}.set-number{padding:11px 2px}.table-title span{font-size:9px}}
 </style>
 </head>
 <body><div class="shell">
@@ -29,7 +60,16 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:v
 <div class="grid" id="cards"></div>
 <footer><span>GYMVERSE · Exercise library</span><span>Dữ liệu yêu thích chỉ lưu trên trình duyệt này · Favorites stay on this device.</span></footer>
 </div>
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modalhead"><div><div class="tag" id="modalGroup"></div><h2 id="modalTitle"></h2><div class="vn" id="modalVN"></div></div><button class="close" id="close" aria-label="Close">✕</button></div><p id="modalDesc"></p><div class="meta" id="modalMeta"></div><h3>HOW TO / CÁCH THỰC HIỆN</h3><ol id="steps"></ol><h3>FORM & SAFETY / KỸ THUẬT VÀ AN TOÀN</h3><div class="note" id="safety"></div></div></div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal workout-modal">
+<div class="work-head"><div class="work-timer"><span class="pulse"></span><span id="workTimer">00:00</span></div><div class="work-title"><b>Buổi tập của m</b><small id="workProgress">1 / 88 bài</small></div><button class="close" id="close" aria-label="Close">✕</button><button class="finish" id="finishWorkout">Hoàn thành ✓</button></div>
+<div class="modalhead"><div><div class="tag" id="modalGroup"></div><h2 id="modalTitle"></h2><div class="vn" id="modalVN"></div></div></div><p id="modalDesc"></p><div class="meta" id="modalMeta"></div>
+<div class="media-tabs"><button class="media-tab active" id="tabDemo">▷ Minh họa</button><button class="media-tab" id="tabMuscles">♙ Cơ bắp</button></div>
+<div id="demoPanel" class="demo-panel"><div class="figure-stage" id="exerciseArt"></div><div class="media-actions"><a id="videoLink" class="video-link" target="_blank" rel="noopener">▶ Xem video hướng dẫn</a><span class="media-caption">Minh họa động tác · Exercise visual</span></div></div>
+<div id="musclePanel" class="muscle-panel" hidden><div class="muscle-figure">◎</div><div><b id="muscleName"></b><p id="muscleDescription"></p></div></div>
+<div class="workout-table-wrap"><div class="table-title"><b>Ghi lại hiệp tập</b><span>SET · KG · REPS · RIR · ✓</span></div><div class="set-header"><span>SET</span><span>KG</span><span>REPS</span><span>RIR</span><span>✓</span></div><div id="setRows"></div><button class="add-set" id="addSet">＋ Thêm set</button></div>
+<details class="instructions"><summary>Hướng dẫn chi tiết & lưu ý kỹ thuật</summary><h3>HOW TO / CÁCH THỰC HIỆN</h3><ol id="steps"></ol><h3>FORM & SAFETY / KỸ THUẬT VÀ AN TOÀN</h3><div class="note" id="safety"></div></details>
+<div class="work-actions"><button class="btn" id="addExercise">＋ Thêm bài tập</button><button class="next-exercise" id="nextExercise">Bài tiếp theo&nbsp; ›</button></div>
+</div></div>
 <script>
 const data = [
 ["Barbell Bench Press","Đẩy ngực thanh đòn","Chest","Barbell","Intermediate","Compound","Bài đẩy ngực cơ bản, tập trung cơ ngực giữa.","Nằm vững trên ghế, mắt dưới thanh đòn.","Hạ thanh có kiểm soát về vùng giữa ngực.","Đẩy lên, giữ cổ tay thẳng và bả vai ổn định.","Không nảy thanh trên ngực; nên có người hỗ trợ khi nâng nặng."],
@@ -153,7 +193,47 @@ function render(){
  c.append(top,h,vn,d,meta,b);root.append(c)
  });
 }
-function openDetail(i){const x=data[i];$("modalGroup").textContent=(vi[x[2]]||x[2])+" · "+x[2];$("modalTitle").textContent=x[0];$("modalVN").textContent=x[1];$("modalDesc").textContent=x[6];$("modalMeta").innerHTML="";[equipmentNames[x[3]]||x[3],levelNames[x[4]]||x[4],x[5]].forEach(v=>{const s=document.createElement("span");s.textContent=v;$("modalMeta").append(s)});$("steps").innerHTML="";x.slice(7,10).forEach(t=>{const li=document.createElement("li");li.textContent=t;$("steps").append(li)});$("safety").textContent=x[10];$("overlay").classList.add("show");$("close").focus()}
+
+let currentExercise=0, setCount=3, workoutStart=Date.now();
+let workoutLog={};try{workoutLog=JSON.parse(localStorage.getItem("gymverse-workout-v1")||"{}")}catch(e){}
+function saveWorkout(){try{localStorage.setItem("gymverse-workout-v1",JSON.stringify(workoutLog))}catch(e){}}
+function artSvg(group){
+ const highlights={Chest:"#168dff",Back:"#168dff",Shoulders:"#168dff",Biceps:"#168dff",Triceps:"#168dff",Forearms:"#168dff",Quadriceps:"#168dff",Hamstrings:"#168dff",Glutes:"#168dff",Calves:"#168dff",Abs:"#168dff",Cardio:"#27b9f2"};
+ const glow=highlights[group]||"#168dff";
+ return '<svg viewBox="0 0 520 300" role="img" aria-label="Minh họa cơ thể và nhóm cơ '+group+'"><defs><linearGradient id="body" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f0f3fa"/><stop offset=".48" stop-color="#8998ae"/><stop offset="1" stop-color="#35445a"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter></defs><ellipse cx="260" cy="265" rx="125" ry="15" fill="#000" opacity=".6" filter="url(#shadow)"/><g stroke="#29384c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="260" cy="54" r="25" fill="url(#body)"/><path d="M235 84 Q260 72 285 84 L304 155 Q300 174 280 178 L240 178 Q220 174 216 155Z" fill="url(#body)"/><path d="M226 96 L180 132 L151 188" fill="none" stroke="url(#body)" stroke-width="23"/><path d="M294 96 L340 132 L369 188" fill="none" stroke="url(#body)" stroke-width="23"/><path d="M241 174 L222 225 L208 266" fill="none" stroke="url(#body)" stroke-width="27"/><path d="M279 174 L298 225 L312 266" fill="none" stroke="url(#body)" stroke-width="27"/></g><g fill="'+glow+'" opacity=".9"><ellipse cx="246" cy="112" rx="23" ry="19"/><ellipse cx="274" cy="112" rx="23" ry="19"/><ellipse cx="225" cy="100" rx="12" ry="17"/><ellipse cx="295" cy="100" rx="12" ry="17"/></g><g stroke="#dce7f7" stroke-width="3" opacity=".35" fill="none"><path d="M260 83V172M236 132Q260 146 284 132M260 178L260 215"/></g><g fill="#8da1bc" font-family="system-ui" font-size="12"><text x="20" y="278">GYMVERSE · MUSCLE FOCUS</text><text x="390" y="278">'+group.toUpperCase()+'</text></g></svg>';
+}
+function renderSets(i){
+ const saved=workoutLog[i]||Array.from({length:3},()=>({kg:0,reps:10,rir:2,done:false}));
+ setCount=saved.length;$("setRows").innerHTML="";
+ saved.forEach((s,n)=>{
+  const row=document.createElement("div");row.className="set-row";
+  const num=document.createElement("span");num.className="set-number";num.textContent=n+1;
+  row.append(num);
+  [["kg","0"],["reps","10"],["rir","2"]].forEach(([key,placeholder])=>{
+   const input=document.createElement("input");input.type="number";input.min="0";input.step=key==="kg"?"0.5":"1";input.value=s[key]??placeholder;input.setAttribute("aria-label",key+" set "+(n+1));
+   input.onchange=()=>{saved[n][key]=Number(input.value)||0;workoutLog[i]=saved;saveWorkout()};row.append(input);
+  });
+  const done=document.createElement("button");done.className="set-done"+(s.done?" done":"");done.textContent=s.done?"✓":"✓";done.setAttribute("aria-label","Hoàn thành set "+(n+1));
+  done.onclick=()=>{saved[n].done=!saved[n].done;workoutLog[i]=saved;saveWorkout();renderSets(i)};row.append(done);$("setRows").append(row);
+ });
+}
+function openDetail(i){
+ currentExercise=i;const x=data[i];
+ $("modalGroup").textContent=(vi[x[2]]||x[2])+" · "+x[2];$("modalTitle").textContent=x[0];$("modalVN").textContent=x[1];$("modalDesc").textContent=x[6];
+ $("modalMeta").innerHTML="";[equipmentNames[x[3]]||x[3],levelNames[x[4]]||x[4],x[5]].forEach(v=>{const s=document.createElement("span");s.textContent=v;$("modalMeta").append(s)});
+ $("steps").innerHTML="";x.slice(7,10).forEach(t=>{const li=document.createElement("li");li.textContent=t;$("steps").append(li)});$("safety").textContent=x[10];
+ $("exerciseArt").innerHTML=artSvg(x[2]);$("videoLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent(x[0]+" exercise tutorial proper form");
+ $("muscleName").textContent=(vi[x[2]]||x[2])+" · "+x[2];$("muscleDescription").textContent="Nhóm cơ mục tiêu của bài tập. Giữ chuyển động có kiểm soát và ưu tiên đúng kỹ thuật.";
+ $("demoPanel").hidden=false;$("musclePanel").hidden=true;$("tabDemo").classList.add("active");$("tabMuscles").classList.remove("active");
+ $("workProgress").textContent=(i+1)+" / "+data.length+" bài";renderSets(i);$("overlay").classList.add("show");$("close").focus();
+}
+$("tabDemo").onclick=()=>{$("demoPanel").hidden=false;$("musclePanel").hidden=true;$("tabDemo").classList.add("active");$("tabMuscles").classList.remove("active")};
+$("tabMuscles").onclick=()=>{$("demoPanel").hidden=true;$("musclePanel").hidden=false;$("tabMuscles").classList.add("active");$("tabDemo").classList.remove("active")};
+$("addSet").onclick=()=>{const a=workoutLog[currentExercise]||Array.from({length:3},()=>({kg:0,reps:10,rir:2,done:false}));a.push({kg:0,reps:10,rir:2,done:false});workoutLog[currentExercise]=a;saveWorkout();renderSets(currentExercise)};
+$("nextExercise").onclick=()=>openDetail((currentExercise+1)%data.length);
+$("addExercise").onclick=()=>{closeModal();$("q").value="";selected="All";renderGroups();render();$("q").focus()};
+$("finishWorkout").onclick=()=>{closeModal();alert("Đã lưu các set tập trên thiết bị này. Nice work!")};
+setInterval(()=>{const sec=Math.floor((Date.now()-workoutStart)/1000);$("workTimer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")},1000);
 function closeModal(){$("overlay").classList.remove("show")}
 $("close").onclick=closeModal;$("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 $("q").addEventListener("input",render);["equipment","level","sort"].forEach(id=>$(id).addEventListener("change",render));
