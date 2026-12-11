@@ -168,13 +168,35 @@ const vi={All:"Tất cả",Chest:"Ngực",Back:"Lưng",Shoulders:"Vai",Biceps:"T
 const equipmentNames={"Barbell":"Thanh đòn","Dumbbell":"Tạ đơn","Machine":"Máy","Cable":"Cáp","Bodyweight":"Trọng lượng cơ thể","Other":"Khác"};
 const levelNames={"Beginner":"Cơ bản","Intermediate":"Trung cấp","Advanced":"Nâng cao"};
 const favKey="gymverse-favorites-v1";let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem(favKey)||"[]"))}catch(e){}
+const viewStateKey="gymverse-view-state-v1";
 let selected="All",onlyFav=false;
 const $=id=>document.getElementById(id);
+function restoreViewState(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(viewStateKey)||"null");
+  if(!saved||typeof saved!=="object")return;
+  if(muscles.includes(saved.selected))selected=saved.selected;
+  onlyFav=saved.onlyFav===true;
+  $("q").value=typeof saved.query==="string"?saved.query:"";
+  $("equipment").value=typeof saved.equipment==="string"?saved.equipment:"";
+  $("level").value=typeof saved.level==="string"?saved.level:"";
+  $("sort").value=saved.sort==="muscle"?"muscle":"az";
+ }catch(e){}
+}
+function saveViewState(){
+ try{
+  localStorage.setItem(viewStateKey,JSON.stringify({
+   selected,onlyFav,query:$("q").value,equipment:$("equipment").value,
+   level:$("level").value,sort:$("sort").value
+  }));
+ }catch(e){}
+}
 $("totalCount").textContent=data.length;$("groupCount").textContent=muscles.length-1;
 function persist(){try{localStorage.setItem(favKey,JSON.stringify([...favorites]))}catch(e){}}
-function renderGroups(){$("groups").innerHTML="";muscles.forEach(m=>{const b=document.createElement("button");b.className="chip"+(selected===m?" active":"");b.textContent=(vi[m]||m)+" · "+m;b.onclick=()=>{selected=m;renderGroups();render()};$("groups").append(b)})}
+function renderGroups(){$("groups").innerHTML="";muscles.forEach(m=>{const b=document.createElement("button");b.className="chip"+(selected===m?" active":"");b.textContent=(vi[m]||m)+" · "+m;b.onclick=()=>{selected=m;saveViewState();renderGroups();render()};$("groups").append(b)})}
 function render(){
- const q=$("q").value.trim().toLowerCase(),eq=$("equipment").value,lv=$("level").value,sort=$("sort").value;
+ saveViewState();
+  const q=$("q").value.trim().toLowerCase(),eq=$("equipment").value,lv=$("level").value,sort=$("sort").value;
  let rows=data.map((x,i)=>({x,i})).filter(({x,i})=>(selected==="All"||x[2]===selected)&&(!onlyFav||favorites.has(i))&&(!eq||x[3]===eq)&&(!lv||x[4]===lv)&&(!q||x.join(" ").toLowerCase().includes(q)));
  rows.sort((a,b)=>sort==="az"?a.x[0].localeCompare(b.x[0]):a.x[2].localeCompare(b.x[2])||a.x[0].localeCompare(b.x[0]));
  $("resultCount").textContent=rows.length+" / "+data.length+" bài";
@@ -260,6 +282,9 @@ $("close").onclick=closeModal;$("overlay").addEventListener("click",e=>{if(e.tar
 $("q").addEventListener("input",render);["equipment","level","sort"].forEach(id=>$(id).addEventListener("change",render));
 $("favOnly").onclick=()=>{onlyFav=!onlyFav;$("favOnly").classList.toggle("active",onlyFav);$("favOnly").textContent=onlyFav?"★ Đang xem yêu thích":"☆ Yêu thích";render()};
 [...new Set(data.map(x=>x[3]))].sort().forEach(e=>{const o=document.createElement("option");o.value=e;o.textContent=equipmentNames[e]||e;$("equipment").append(o)});
+restoreViewState();
+$("favOnly").classList.toggle("active",onlyFav);
+$("favOnly").textContent=onlyFav?"★ Đang xem yêu thích":"☆ Yêu thích";
 renderGroups();render();
 // Restore the selected exercise after a browser refresh, and always start at page top.
 if("scrollRestoration" in history)history.scrollRestoration="manual";
