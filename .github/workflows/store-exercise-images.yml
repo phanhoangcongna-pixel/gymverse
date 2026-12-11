@@ -1,4 +1,5 @@
 name: Store exercise illustrations permanently
+# Trigger initial import of the 19 generated exercise illustrations.
 
 on:
   push:
