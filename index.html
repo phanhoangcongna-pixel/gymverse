@@ -31,7 +31,7 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:v
 .media-tabs{display:grid;grid-template-columns:1fr 1fr;background:#0d1421;border:1px solid #283449;border-radius:13px;padding:4px;margin:18px 0 14px}
 .media-tab{border:0;background:transparent;color:#9aa8bd;padding:10px;border-radius:9px;font-weight:800}.media-tab.active{background:#17263a;color:#f4f7fc;box-shadow:0 2px 12px #0005}
 .figure-stage{height:300px;border:1px solid #283449;border-radius:18px;background:radial-gradient(ellipse at 50% 70%,#1d2c40,#05080e 70%);display:grid;place-items:center;overflow:hidden}
-.figure-stage svg{height:94%;width:100%;max-width:520px}
+.figure-stage svg{height:94%;width:100%;max-width:520px}.figure-stage img{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .media-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px}
 .video-link{color:#57caff;font-weight:800;text-decoration:none}.video-link:hover{text-decoration:underline}
 .media-caption{font-size:11px;color:var(--muted)}
@@ -222,7 +222,7 @@ function openDetail(i){
  $("modalGroup").textContent=(vi[x[2]]||x[2])+" · "+x[2];$("modalTitle").textContent=x[0];$("modalVN").textContent=x[1];$("modalDesc").textContent=x[6];
  $("modalMeta").innerHTML="";[equipmentNames[x[3]]||x[3],levelNames[x[4]]||x[4],x[5]].forEach(v=>{const s=document.createElement("span");s.textContent=v;$("modalMeta").append(s)});
  $("steps").innerHTML="";x.slice(7,10).forEach(t=>{const li=document.createElement("li");li.textContent=t;$("steps").append(li)});$("safety").textContent=x[10];
- $("exerciseArt").innerHTML=artSvg(x[2]);$("videoLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent(x[0]+" exercise tutorial proper form");
+ const exerciseImage={"Incline Barbell Bench Press":"https://d2ol7oe51mr4n9.cloudfront.net/user_3MgZzflsqWxrW5g4b9t9eRpoYnN/35cde867-4762-46a9-9002-0c0a0d02b7c8.png"}[x[0]]; $("exerciseArt").innerHTML=exerciseImage?`<img src="${exerciseImage}" alt="${x[0]} 3D exercise illustration">`:artSvg(x[2]);$("videoLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent(x[0]+" exercise tutorial proper form");
  $("muscleName").textContent=(vi[x[2]]||x[2])+" · "+x[2];$("muscleDescription").textContent="Nhóm cơ mục tiêu của bài tập. Giữ chuyển động có kiểm soát và ưu tiên đúng kỹ thuật.";
  $("demoPanel").hidden=false;$("musclePanel").hidden=true;$("tabDemo").classList.add("active");$("tabMuscles").classList.remove("active");
  $("workProgress").textContent=(i+1)+" / "+data.length+" bài";renderSets(i);$("overlay").classList.add("show");$("close").focus();
