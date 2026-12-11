@@ -1,38 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
-<title id="title">Dead Hang — Treo người trên xà</title><desc id="desc">Minh họa tư thế treo người trên xà với cơ bụng được tô xanh, hai khung START và FINISH.</desc>
+<title id="title">Dead Hang — Treo người trên xà</title>
+<desc id="desc">Minh họa vector sắc nét hai tư thế treo người thụ động trên xà đơn, vùng cơ bụng và cơ vai được tô xanh.</desc>
 <defs>
- <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#8995a5"/><stop offset=".5" stop-color="#394657"/><stop offset="1" stop-color="#151d29"/></linearGradient>
- <linearGradient id="body" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#b9c1cb"/><stop offset="1" stop-color="#626e7c"/></linearGradient>
- <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#42c7ff"/><stop offset="1" stop-color="#0755dc"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <g id="rack" fill="none" stroke="url(#steel)" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke-width="24" d="M75 170V745M525 170V745M75 184H525"/>
-  <path stroke="#aab5c4" stroke-width="5" d="M75 170V745M525 170V745M75 184H525"/>
-  <path stroke="#141b25" stroke-width="10" d="M75 745h-22m472 0h22"/>
-  <g fill="#111923" stroke="#718094" stroke-width="4"><circle cx="75" cy="250" r="7"/><circle cx="75" cy="310" r="7"/><circle cx="75" cy="370" r="7"/><circle cx="75" cy="430" r="7"/><circle cx="75" cy="490" r="7"/><circle cx="75" cy="550" r="7"/><circle cx="75" cy="610" r="7"/><circle cx="525" cy="250" r="7"/><circle cx="525" cy="310" r="7"/><circle cx="525" cy="370" r="7"/><circle cx="525" cy="430" r="7"/><circle cx="525" cy="490" r="7"/><circle cx="525" cy="550" r="7"/><circle cx="525" cy="610" r="7"/></g>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#f2f6fb"/><stop offset=".18" stop-color="#9ca9b9"/><stop offset=".5" stop-color="#465365"/><stop offset="1" stop-color="#182231"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="#dce3eb"/><stop offset=".62" stop-color="#929eac"/><stop offset="1" stop-color="#3d4857"/></linearGradient>
+ <linearGradient id="muscle" x2="0" y2="1"><stop stop-color="#66d8ff"/><stop offset=".48" stop-color="#078bff"/><stop offset="1" stop-color="#003cc7"/></linearGradient>
+ <linearGradient id="shorts" x2="0" y2="1"><stop stop-color="#3a414c"/><stop offset="1" stop-color="#090d14"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="16"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="rack">
+  <path d="M75 165V730M525 165V730" stroke="#05080d" stroke-width="36" stroke-linecap="round"/>
+  <path d="M75 165V730M525 165V730" stroke="url(#steel)" stroke-width="25" stroke-linecap="round"/>
+  <path d="M75 165H525" stroke="#05080d" stroke-width="31" stroke-linecap="round"/>
+  <path d="M75 165H525" stroke="url(#steel)" stroke-width="20" stroke-linecap="round"/>
+  <path d="M63 730h24m426 0h24" stroke="#9eabba" stroke-width="12" stroke-linecap="round"/>
+  <g fill="#111a27" stroke="#aab5c2" stroke-width="3"><circle cx="75" cy="250" r="6"/><circle cx="75" cy="330" r="6"/><circle cx="75" cy="410" r="6"/><circle cx="75" cy="490" r="6"/><circle cx="75" cy="570" r="6"/><circle cx="525" cy="250" r="6"/><circle cx="525" cy="330" r="6"/><circle cx="525" cy="410" r="6"/><circle cx="525" cy="490" r="6"/><circle cx="525" cy="570" r="6"/></g>
  </g>
- <g id="person">
-  <path d="M274 205Q258 180 260 155Q264 126 292 122Q320 125 322 155Q322 183 305 205Z" fill="url(#body)" stroke="#303b49" stroke-width="5"/>
-  <path d="M269 199Q246 206 231 229L205 306Q199 328 215 337Q230 343 241 324L274 265L281 350L302 350L310 265L341 325Q354 344 370 333Q382 321 368 300L337 226Q324 205 305 199Z" fill="url(#body)" stroke="#394554" stroke-width="5"/>
-  <path d="M265 207Q251 226 250 251L268 286L282 272L285 224Z M309 207Q327 226 328 251L310 286L296 272L293 224Z" fill="#dbe1e9" opacity=".8"/>
-  <path d="M278 276Q292 265 306 276L314 359Q292 373 270 359Z" fill="url(#blue)" stroke="#063eaa" stroke-width="5"/>
-  <path d="M276 293h35M274 316h39M275 339h37" stroke="#9bdcff" stroke-width="4" opacity=".8"/>
-  <path d="M280 355L271 424L266 511L279 588L270 674Q268 696 284 699Q299 699 301 681L308 590L306 511L311 425L302 355Z" fill="url(#body)" stroke="#394554" stroke-width="5"/>
-  <path d="M304 355L313 424L318 511L310 588L320 674Q322 696 338 696Q354 693 349 674L342 588L348 511L339 424L327 355Z" fill="url(#body)" stroke="#394554" stroke-width="5"/>
-  <path d="M270 680Q282 674 299 682L301 712Q290 724 263 717L257 705Z M321 680Q337 675 350 681L361 705Q351 722 324 715L315 704Z" fill="#e9eef5" stroke="#394554" stroke-width="5"/>
-  <path d="M242 45Q236 64 244 82L258 119Q265 132 278 125Q289 117 280 101L267 69L268 43Z M318 45Q324 64 316 82L302 119Q295 132 282 125Q271 117 280 101L293 69L292 43Z" fill="url(#body)" stroke="#394554" stroke-width="5"/>
-  <path d="M239 45Q231 30 242 21Q254 14 266 25L270 48Q259 58 245 54Z M321 45Q329 30 318 21Q306 14 294 25L290 48Q301 58 315 54Z" fill="url(#body)" stroke="#394554" stroke-width="5"/>
-  <path d="M242 50L240 34M318 50L320 34" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-  <path d="M270 352Q292 363 312 352L321 435Q294 449 264 435Z" fill="#171c25"/>
-  <path d="M271 365L310 365" stroke="#8993a0" stroke-width="5"/>
+ <g id="hanging-person">
+  <!-- head and neck -->
+  <path d="M268 210Q252 190 255 157Q258 119 292 112Q326 119 329 157Q331 190 314 210L306 230H276Z" fill="url(#skin)" stroke="#252f3d" stroke-width="5"/>
+  <path d="M269 145Q287 119 320 142Q310 121 291 121Q270 123 263 143Z" fill="#222b37"/>
+  <path d="M280 207L280 235H305L305 207" fill="url(#skin)"/>
+  <!-- arms raised, forearms to bar -->
+  <path d="M266 224Q241 230 225 257L187 304Q172 322 181 343Q193 360 211 344L257 303L274 275Z" fill="url(#skin)" stroke="#303b49" stroke-width="5"/>
+  <path d="M318 224Q343 230 359 257L397 304Q412 322 403 343Q391 360 373 344L327 303L310 275Z" fill="url(#skin)" stroke="#303b49" stroke-width="5"/>
+  <path d="M187 337Q174 323 183 306L202 284Q216 283 222 298L208 343Q196 354 187 337Z M397 337Q410 323 401 306L382 284Q368 283 362 298L376 343Q388 354 397 337Z" fill="url(#skin)" stroke="#303b49" stroke-width="4"/>
+  <path d="M190 303L211 270M399 303L378 270" stroke="#f8fbff" stroke-width="5" opacity=".55"/>
+  <!-- torso -->
+  <path d="M259 224Q278 211 292 218Q307 211 326 224L347 269Q351 299 333 333L324 411Q292 429 260 411L251 333Q233 299 237 269Z" fill="url(#skin)" stroke="#303b49" stroke-width="5"/>
+  <path d="M250 251Q265 234 282 245L289 284L274 321L248 301Q237 277 250 251Z M334 251Q319 234 302 245L295 284L310 321L336 301Q347 277 334 251Z" fill="#e9eef5" opacity=".7"/>
+  <path d="M274 292Q292 280 310 292L317 369Q292 382 267 369Z" fill="url(#muscle)" stroke="#0648b9" stroke-width="4"/>
+  <path d="M270 311Q292 318 314 311M269 335Q292 342 315 335M270 357Q292 364 314 357" fill="none" stroke="#a7eaff" stroke-width="4" opacity=".8"/>
+  <path d="M292 292V370" stroke="#d4f5ff" stroke-width="3" opacity=".55"/>
+  <!-- shorts and legs -->
+  <path d="M260 397Q292 410 324 397L333 466L312 489H272L251 466Z" fill="url(#shorts)" stroke="#111923" stroke-width="5"/>
+  <path d="M271 479L292 486L288 599L278 686Q275 707 257 705Q242 701 249 680L258 590L252 506Z" fill="url(#skin)" stroke="#303b49" stroke-width="5"/>
+  <path d="M312 479L292 486L296 599L306 686Q309 707 327 705Q342 701 335 680L326 590L332 506Z" fill="url(#skin)" stroke="#303b49" stroke-width="5"/>
+  <path d="M250 685Q265 690 279 683L281 716Q266 731 239 718L238 704Z M307 683Q321 690 336 685L348 704Q347 724 319 720L305 716Z" fill="#e8edf4" stroke="#303b49" stroke-width="4"/>
+  <!-- hands gripping bar -->
+  <path d="M245 159Q234 145 242 132Q250 122 262 132L271 157Q269 171 258 174Q249 173 245 159Z M319 159Q330 145 322 132Q314 122 302 132L293 157Q295 171 306 174Q315 173 319 159Z" fill="url(#skin)" stroke="#303b49" stroke-width="4"/>
  </g>
 </defs>
-<rect width="1600" height="900" fill="#020305"/>
+<rect width="1600" height="900" fill="#020408"/>
+<ellipse cx="390" cy="755" rx="290" ry="28" fill="#162233" opacity=".65" filter="url(#shadow)"/>
+<ellipse cx="1280" cy="755" rx="290" ry="28" fill="#162233" opacity=".65" filter="url(#shadow)"/>
 <text x="58" y="100" fill="#fff" font-family="Arial,sans-serif" font-size="76" font-weight="900" font-style="italic">Dead Hang –</text>
-<text x="58" y="180" fill="#24f000" font-family="Arial,sans-serif" font-size="76" font-weight="900" font-style="italic">Treo người trên xà</text>
-<g transform="translate(95 145)"><use href="#rack"/><use href="#person" transform="translate(0 0)"/></g>
-<g transform="translate(980 145)"><use href="#rack"/><use href="#person"/></g>
-<path d="M740 475h80v-34l68 59-68 59v-34h-80z" fill="#20f000" filter="url(#glow)"/>
-<g fill="none" stroke="#20f000" stroke-width="6"><rect x="215" y="815" width="360" height="65" rx="32"/><rect x="1100" y="815" width="360" height="65" rx="32"/></g>
+<text x="58" y="180" fill="#20ef35" font-family="Arial,sans-serif" font-size="76" font-weight="900" font-style="italic">Treo người trên xà</text>
+<g transform="translate(95 145)"><use href="#rack"/><use href="#hanging-person"/></g>
+<g transform="translate(980 145)"><use href="#rack"/><use href="#hanging-person"/></g>
+<path d="M730 470h82v-35l70 60-70 60v-35h-82z" fill="#20f000" filter="url(#glow)"/>
+<g fill="none" stroke="#20ef35" stroke-width="6"><rect x="215" y="815" width="360" height="65" rx="32"/><rect x="1100" y="815" width="360" height="65" rx="32"/></g>
 <g fill="#fff" font-family="Arial,sans-serif" font-size="43" font-weight="900" text-anchor="middle"><text x="395" y="861">START</text><text x="1280" y="861">FINISH</text></g>
 </svg>
