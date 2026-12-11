@@ -221,6 +221,7 @@ function renderSets(i){
 }
 function openDetail(i){
  currentExercise=i;const x=data[i];
+ try{sessionStorage.setItem("gymverse-open-exercise",x[0])}catch(e){}
  $("modalGroup").textContent=(vi[x[2]]||x[2])+" · "+x[2];$("modalTitle").textContent=x[0];$("modalVN").textContent=x[1];$("modalDesc").textContent=x[6];
  $("modalMeta").innerHTML="";[equipmentNames[x[3]]||x[3],levelNames[x[4]]||x[4],x[5]].forEach(v=>{const s=document.createElement("span");s.textContent=v;$("modalMeta").append(s)});
  $("steps").innerHTML="";x.slice(7,10).forEach(t=>{const li=document.createElement("li");li.textContent=t;$("steps").append(li)});$("safety").textContent=x[10];
@@ -254,10 +255,18 @@ $("nextExercise").onclick=()=>openDetail((currentExercise+1)%data.length);
 $("addExercise").onclick=()=>{closeModal();$("q").value="";selected="All";renderGroups();render();$("q").focus()};
 $("finishWorkout").onclick=()=>{closeModal();alert("Đã lưu các set tập trên thiết bị này. Nice work!")};
 setInterval(()=>{const sec=Math.floor((Date.now()-workoutStart)/1000);$("workTimer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")},1000);
-function closeModal(){$("overlay").classList.remove("show")}
+function closeModal(){$("overlay").classList.remove("show");try{sessionStorage.removeItem("gymverse-open-exercise")}catch(e){}}
 $("close").onclick=closeModal;$("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 $("q").addEventListener("input",render);["equipment","level","sort"].forEach(id=>$(id).addEventListener("change",render));
 $("favOnly").onclick=()=>{onlyFav=!onlyFav;$("favOnly").classList.toggle("active",onlyFav);$("favOnly").textContent=onlyFav?"★ Đang xem yêu thích":"☆ Yêu thích";render()};
 [...new Set(data.map(x=>x[3]))].sort().forEach(e=>{const o=document.createElement("option");o.value=e;o.textContent=equipmentNames[e]||e;$("equipment").append(o)});
 renderGroups();render();
+// Restore the selected exercise after a browser refresh, and always start at page top.
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+try{
+ const remembered=sessionStorage.getItem("gymverse-open-exercise");
+ if(remembered){const idx=data.findIndex(x=>x[0]===remembered);if(idx>=0)openDetail(idx);else sessionStorage.removeItem("gymverse-open-exercise")}
+}catch(e){}
+window.addEventListener("pageshow",()=>{window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))});
+window.scrollTo(0,0);
 </script></body></html>
