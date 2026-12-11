@@ -27,6 +27,7 @@ jobs:
         uses: actions/configure-pages@v5
       # A fresh run creates exactly one Pages artifact for deployment.
       # Fresh Pages deployment after artifact metadata lookup failure.
+      # Retry Pages deployment after transient artifact metadata lookup failure.
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
