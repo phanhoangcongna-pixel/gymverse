@@ -274,7 +274,7 @@ $("tabDemo").onclick=()=>{$("demoPanel").hidden=false;$("musclePanel").hidden=tr
 $("tabMuscles").onclick=()=>{$("demoPanel").hidden=true;$("musclePanel").hidden=false;$("tabMuscles").classList.add("active");$("tabDemo").classList.remove("active")};
 $("addSet").onclick=()=>{const a=workoutLog[currentExercise]||Array.from({length:3},()=>({kg:0,reps:10,rir:2,done:false}));a.push({kg:0,reps:10,rir:2,done:false});workoutLog[currentExercise]=a;saveWorkout();renderSets(currentExercise)};
 $("nextExercise").onclick=()=>openDetail((currentExercise+1)%data.length);
-$("addExercise").onclick=()=>{closeModal();$("q").value="";selected="All";renderGroups();render();$("q").focus()};
+$("addExercise").onclick=()=>{closeModal();$("q").value="";selected="All";saveViewState();renderGroups();render();$("q").focus()};
 $("finishWorkout").onclick=()=>{closeModal();alert("Đã lưu các set tập trên thiết bị này. Nice work!")};
 setInterval(()=>{const sec=Math.floor((Date.now()-workoutStart)/1000);$("workTimer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")},1000);
 function closeModal(){$("overlay").classList.remove("show");try{sessionStorage.removeItem("gymverse-open-exercise")}catch(e){}}
