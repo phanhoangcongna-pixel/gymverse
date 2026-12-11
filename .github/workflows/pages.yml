@@ -29,6 +29,7 @@ jobs:
       # Fresh Pages deployment after artifact metadata lookup failure.
       # Retry Pages deployment after transient artifact metadata lookup failure.
       # Retry Pages deployment when artifact metadata is temporarily unavailable.
+      # Retry Pages deployment if GitHub temporarily fails to resolve uploaded artifact metadata.
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
