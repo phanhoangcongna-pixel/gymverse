@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Dead Hang — Treo người trên xà</title><desc id="desc">Minh họa tư thế treo người trên xà với cơ bụng được tô xanh, hai khung START và FINISH.</desc>
+<defs>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#8995a5"/><stop offset=".5" stop-color="#394657"/><stop offset="1" stop-color="#151d29"/></linearGradient>
+ <linearGradient id="body" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#b9c1cb"/><stop offset="1" stop-color="#626e7c"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#42c7ff"/><stop offset="1" stop-color="#0755dc"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="rack" fill="none" stroke="url(#steel)" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke-width="24" d="M75 170V745M525 170V745M75 184H525"/>
+  <path stroke="#aab5c4" stroke-width="5" d="M75 170V745M525 170V745M75 184H525"/>
+  <path stroke="#141b25" stroke-width="10" d="M75 745h-22m472 0h22"/>
+  <g fill="#111923" stroke="#718094" stroke-width="4"><circle cx="75" cy="250" r="7"/><circle cx="75" cy="310" r="7"/><circle cx="75" cy="370" r="7"/><circle cx="75" cy="430" r="7"/><circle cx="75" cy="490" r="7"/><circle cx="75" cy="550" r="7"/><circle cx="75" cy="610" r="7"/><circle cx="525" cy="250" r="7"/><circle cx="525" cy="310" r="7"/><circle cx="525" cy="370" r="7"/><circle cx="525" cy="430" r="7"/><circle cx="525" cy="490" r="7"/><circle cx="525" cy="550" r="7"/><circle cx="525" cy="610" r="7"/></g>
+ </g>
+ <g id="person">
+  <path d="M274 205Q258 180 260 155Q264 126 292 122Q320 125 322 155Q322 183 305 205Z" fill="url(#body)" stroke="#303b49" stroke-width="5"/>
+  <path d="M269 199Q246 206 231 229L205 306Q199 328 215 337Q230 343 241 324L274 265L281 350L302 350L310 265L341 325Q354 344 370 333Q382 321 368 300L337 226Q324 205 305 199Z" fill="url(#body)" stroke="#394554" stroke-width="5"/>
+  <path d="M265 207Q251 226 250 251L268 286L282 272L285 224Z M309 207Q327 226 328 251L310 286L296 272L293 224Z" fill="#dbe1e9" opacity=".8"/>
+  <path d="M278 276Q292 265 306 276L314 359Q292 373 270 359Z" fill="url(#blue)" stroke="#063eaa" stroke-width="5"/>
+  <path d="M276 293h35M274 316h39M275 339h37" stroke="#9bdcff" stroke-width="4" opacity=".8"/>
+  <path d="M280 355L271 424L266 511L279 588L270 674Q268 696 284 699Q299 699 301 681L308 590L306 511L311 425L302 355Z" fill="url(#body)" stroke="#394554" stroke-width="5"/>
+  <path d="M304 355L313 424L318 511L310 588L320 674Q322 696 338 696Q354 693 349 674L342 588L348 511L339 424L327 355Z" fill="url(#body)" stroke="#394554" stroke-width="5"/>
+  <path d="M270 680Q282 674 299 682L301 712Q290 724 263 717L257 705Z M321 680Q337 675 350 681L361 705Q351 722 324 715L315 704Z" fill="#e9eef5" stroke="#394554" stroke-width="5"/>
+  <path d="M242 45Q236 64 244 82L258 119Q265 132 278 125Q289 117 280 101L267 69L268 43Z M318 45Q324 64 316 82L302 119Q295 132 282 125Q271 117 280 101L293 69L292 43Z" fill="url(#body)" stroke="#394554" stroke-width="5"/>
+  <path d="M239 45Q231 30 242 21Q254 14 266 25L270 48Q259 58 245 54Z M321 45Q329 30 318 21Q306 14 294 25L290 48Q301 58 315 54Z" fill="url(#body)" stroke="#394554" stroke-width="5"/>
+  <path d="M242 50L240 34M318 50L320 34" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M270 352Q292 363 312 352L321 435Q294 449 264 435Z" fill="#171c25"/>
+  <path d="M271 365L310 365" stroke="#8993a0" stroke-width="5"/>
+ </g>
+</defs>
+<rect width="1600" height="900" fill="#020305"/>
+<text x="58" y="100" fill="#fff" font-family="Arial,sans-serif" font-size="76" font-weight="900" font-style="italic">Dead Hang –</text>
+<text x="58" y="180" fill="#24f000" font-family="Arial,sans-serif" font-size="76" font-weight="900" font-style="italic">Treo người trên xà</text>
+<g transform="translate(95 145)"><use href="#rack"/><use href="#person" transform="translate(0 0)"/></g>
+<g transform="translate(980 145)"><use href="#rack"/><use href="#person"/></g>
+<path d="M740 475h80v-34l68 59-68 59v-34h-80z" fill="#20f000" filter="url(#glow)"/>
+<g fill="none" stroke="#20f000" stroke-width="6"><rect x="215" y="815" width="360" height="65" rx="32"/><rect x="1100" y="815" width="360" height="65" rx="32"/></g>
+<g fill="#fff" font-family="Arial,sans-serif" font-size="43" font-weight="900" text-anchor="middle"><text x="395" y="861">START</text><text x="1280" y="861">FINISH</text></g>
+</svg>
