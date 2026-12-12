@@ -51,15 +51,25 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:v
 .next-exercise{border:0;border-radius:13px;background:#28baf2;color:#041a27;font-size:16px;font-weight:900;padding:14px}
 @media(max-width:560px){.overlay{padding:0;align-items:stretch}.workout-modal{max-height:100vh;border-radius:0;border:0;padding:18px 14px 28px}.work-head{grid-template-columns:auto 1fr auto;gap:8px}.work-head .finish{grid-column:1/-1;width:100%}.work-head .close{grid-column:3;grid-row:1}.figure-stage{height:250px}.work-actions{grid-template-columns:1fr 1.3fr}.set-header,.set-row{gap:5px}.set-row input{font-size:13px;padding:10px 2px}.set-number{padding:11px 2px}.table-title span{font-size:9px}}
 </style>
+<link rel="stylesheet" href="plan.css">
 </head>
 <body><div class="shell">
 <header><div class="brand"><div class="logo">G</div><div><strong>GYMVERSE</strong><small>TRAIN SMARTER · MOVE BETTER</small></div></div><div class="local">● LOCAL MODE · NO ACCOUNT</div></header>
+<nav class="pagenav"><button type="button" id="navLibrary" class="active">Thư viện</button><button type="button" id="navPlan">Lịch tập</button></nav>
+<div id="libraryPage">
 <section class="hero"><div><div class="eyebrow">The exercise encyclopedia</div><h1>Know your<br><span>next move.</span></h1><p>Thư viện bài tập gym Anh–Việt. Khám phá theo nhóm cơ, dụng cụ và cấp độ; lưu bài yêu thích ngay trên thiết bị của m.</p></div><div class="hero-stat"><div class="stat"><b id="totalCount">0</b><small>Bài tập / Exercises</small></div><div class="stat"><b id="groupCount">0</b><small>Nhóm cơ / Muscle groups</small></div></div></section>
 <div class="toolbar"><div class="searchrow"><div class="searchbox"><span>⌕</span><input id="q" type="search" placeholder="Tìm tên bài tập, nhóm cơ, dụng cụ… / Search exercises" autocomplete="off"></div><button class="btn" id="favOnly">☆ Yêu thích</button></div><div class="tabs" id="groups"></div><div class="filters"><select id="equipment"><option value="">Mọi dụng cụ / All equipment</option></select><select id="level"><option value="">Mọi cấp độ / All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><select id="sort"><option value="az">Tên A–Z</option><option value="muscle">Nhóm cơ</option></select></div></div>
 <div class="sectionhead"><div><h2 id="listTitle">All exercises</h2><p id="listSub">Chọn một bài để xem hướng dẫn chi tiết.</p></div><div class="results" id="resultCount"></div></div>
 <div class="grid" id="cards"></div>
+</div>
+<div id="planPage" hidden>
+<div class="plan-head"><div class="plan-tabs"><button type="button" id="planMine" class="active">Lịch của t</button><button type="button" id="planSuggest">Lịch gợi ý</button></div><button type="button" class="btn" id="planClear">Xóa lịch</button></div>
+<p class="day-empty" id="planHint"></p>
+<div class="plan-grid" id="planBody"></div>
+</div>
 <footer><span>GYMVERSE · Exercise library</span><span>Dữ liệu yêu thích chỉ lưu trên trình duyệt này · Favorites stay on this device.</span></footer>
 </div>
+<div class="overlay" id="picker" role="dialog" aria-modal="true" aria-labelledby="pickTitle"><div class="modal"><div class="modalhead"><h2 id="pickTitle"></h2><button class="close" id="pickClose" aria-label="Close">✕</button></div><input id="pickQ" type="search" placeholder="Tìm bài / Search" autocomplete="off"><div class="pick-list" id="pickList"></div><button class="btn start" id="pickDone">Xong</button></div></div>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal workout-modal">
 <div class="work-head"><div class="work-timer"><span class="pulse"></span><span id="workTimer">00:00</span></div><div class="work-title"><b>Buổi tập của m</b><small id="workProgress">1 / 88 bài</small></div><button class="close" id="close" aria-label="Close">✕</button><button class="finish" id="finishWorkout">Hoàn thành ✓</button></div>
 <div class="modalhead"><div><div class="tag" id="modalGroup"></div><h2 id="modalTitle"></h2><div class="vn" id="modalVN"></div></div></div><p id="modalDesc"></p><div class="meta" id="modalMeta"></div>
@@ -383,4 +393,5 @@ try{
 }catch(e){}
 window.addEventListener("pageshow",()=>{window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))});
 window.scrollTo(0,0);
-</script></body></html>
+</script>
+<script src="plan.js"></script></body></html>
