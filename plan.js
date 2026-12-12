@@ -78,6 +78,46 @@ function renderDay(d,n){
   card.append(actions);return card;
 }
 
+const FIRST_KEY="gymverse-first-weeks-v1";
+let firstWeeks=load(FIRST_KEY)===true;
+function programItems(d){return d.items.map(([name,sets,reps,rest,note])=>({name,sets:firstWeeks?Math.min(2,sets):sets,reps,rest,note}))}
+function renderProgram(root){
+  const P=window.PROGRAM;
+  const intro=el("section","day wide");
+  intro.append(el("h3","",P.name));
+  const list=el("ul","prog-tips");P.tips.forEach(t=>list.append(el("li","",t)));
+  const label=el("label","prog-check"),box=el("input");box.type="checkbox";box.checked=firstWeeks;
+  box.onchange=()=>{firstWeeks=box.checked;store(FIRST_KEY,firstWeeks);render()};
+  label.append(box," Đang trong 2 tuần đầu (tối đa 2 hiệp mỗi bài)");
+  intro.append(list,label,button("btn start","Chép sang Lịch của t",()=>{
+    if(plan.some(d=>d.items.length||d.title)&&!confirm("Lịch của t đang có nội dung. Thay bằng “"+P.name+"”?"))return;
+    plan=P.days.map(d=>({title:d.title,items:programItems(d).map(({name,sets,reps})=>({name,sets,reps}))}));save();show("mine");
+  }));
+  root.append(intro);
+  P.days.forEach((d,n)=>{
+    const card=el("section","day"+(n===today()?" today":""));
+    card.append(el("h3","",DAYS[n]+" · "+(d.items.length?d.title:"Nghỉ")+(n===today()?" (hôm nay)":"")));
+    if(!d.items.length){root.append(card);return}
+    const items=programItems(d),total=items.reduce((sum,i)=>sum+i.sets,0);
+    card.append(el("p","day-empty",d.focus+" · "+d.time+" · "+items.length+" bài, "+total+" hiệp"));
+    const warm=el("details","sug-day");warm.append(el("summary","","Khởi động (8–10 phút)"));d.warmup.forEach(w=>warm.append(el("div","sug-item",w)));
+    card.append(warm);
+    items.forEach((it,k)=>{
+      const row=el("div","prog-row");
+      row.append(el("span","prog-num",String(k+1)),button("plan-name",it.name,()=>openFromDay(items,it.name)),el("b","prog-sets",it.sets+" × "+it.reps.replace("-","–")));
+      row.append(el("small","",data[index(it.name)][1]+" · Nghỉ "+it.rest+(it.note?" · "+it.note:"")));
+      card.append(row);
+    });
+    card.append(el("p","prog-cardio","Cardio: "+d.cardio));
+    const sheet=el("details","sug-day");sheet.append(el("summary","","Xem bảng gốc"));
+    const link=el("a");link.href="assets/schedule/t"+(n+2)+".webp";link.target="_blank";link.rel="noopener";
+    const img=el("img","prog-sheet");img.src=link.getAttribute("href");img.loading="lazy";img.alt="Bảng lịch "+DAYS[n];
+    link.append(img);sheet.append(link);card.append(sheet);
+    card.append(button("btn start","▶ Bắt đầu tập",()=>openFromDay(items,items[0].name)));
+    root.append(card);
+  });
+}
+
 function renderSuggestion(s){
   const card=el("section","day");
   card.append(el("h3","",s.name),el("p","day-empty",s.who));
@@ -98,13 +138,15 @@ let view="mine";
 function render(){
   const root=$("planBody");root.innerHTML="";
   if(view==="mine")plan.forEach((d,n)=>root.append(renderDay(d,n)));
+  else if(view==="program")renderProgram(root);
   else SUGGESTED.forEach(s=>root.append(renderSuggestion(s)));
   $("planHint").textContent=view==="mine"
     ?"Tự xếp bài cho từng ngày. Lịch lưu trên trình duyệt này."
+    :view==="program"?"Bấm tên bài để xem hướng dẫn và ghi set."
     :"Lịch tham khảo, chọn xong vẫn sửa được. Khởi động trước khi tập, chọn mức tạ kiểm soát được.";
   $("planClear").hidden=view!=="mine";
 }
-function show(v){view=v;$("planMine").classList.toggle("active",v==="mine");$("planSuggest").classList.toggle("active",v!=="mine");render()}
+function show(v){view=v;$("planMine").classList.toggle("active",v==="mine");$("planSuggest").classList.toggle("active",v==="suggest");$("planProgram").classList.toggle("active",v==="program");render()}
 
 let pickDay=0;
 function renderPicker(){
@@ -130,6 +172,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closePicker()});
 
 $("planMine").onclick=()=>show("mine");
 $("planSuggest").onclick=()=>show("suggest");
+$("planProgram").onclick=()=>show("program");
 $("planClear").onclick=()=>{if(confirm("Xóa toàn bộ lịch của t?")){plan=emptyPlan();save();render()}};
 
 function page(name){

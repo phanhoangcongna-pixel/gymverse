@@ -63,7 +63,7 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:v
 <div class="grid" id="cards"></div>
 </div>
 <div id="planPage" hidden>
-<div class="plan-head"><div class="plan-tabs"><button type="button" id="planMine" class="active">Lịch của t</button><button type="button" id="planSuggest">Lịch gợi ý</button></div><button type="button" class="btn" id="planClear">Xóa lịch</button></div>
+<div class="plan-head"><div class="plan-tabs"><button type="button" id="planProgram">Lịch 6 buổi</button><button type="button" id="planMine" class="active">Lịch của t</button><button type="button" id="planSuggest">Lịch gợi ý</button></div><button type="button" class="btn" id="planClear">Xóa lịch</button></div>
 <p class="day-empty" id="planHint"></p>
 <div class="plan-grid" id="planBody"></div>
 </div>
@@ -394,4 +394,5 @@ try{
 window.addEventListener("pageshow",()=>{window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))});
 window.scrollTo(0,0);
 </script>
+<script src="program.js"></script>
 <script src="plan.js"></script></body></html>
