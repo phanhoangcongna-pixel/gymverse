@@ -5,6 +5,8 @@ A bilingual Vietnamese–English gym exercise library.
 ## Features
 - Search exercises by English/Vietnamese name, muscle group, equipment, or description.
 - Filter by muscle group, equipment, and experience level.
+- Weekly workout schedule: build your own, or start from a 3, 4 or 6 day suggestion.
+- A fixed 6-day program (`program.js`) with warm-ups, rest times, cardio and the original sheets.
 - Exercise detail cards with step-by-step instructions and safety notes.
 - Save favorites and workout history locally in the current browser using `localStorage`.
 - No login, account, backend, or cloud profile is required.
